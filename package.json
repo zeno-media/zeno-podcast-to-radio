@@ -1,11 +1,11 @@
 {
-  "name": "zeno-retro-radio",
+  "name": "zeno-podcast-to-radio",
   "version": "0.1.0",
   "private": true,
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/zeno-media/zeno-retro-radio.git"
+    "url": "git+https://github.com/zeno-media/zeno-podcast-to-radio.git"
   },
   "engines": {
     "node": ">=22.12"

@@ -2,7 +2,7 @@
 
 Please don't report security problems in public issues.
 
-Report them privately with [GitHub's private reporting form](https://github.com/zeno-media/zeno-retro-radio/security/advisories/new). Include what you found, how to reproduce it and what it affects.
+Report them privately with [GitHub's private reporting form](https://github.com/zeno-media/zeno-podcast-to-radio/security/advisories/new). Include what you found, how to reproduce it and what it affects.
 
 Only the latest version on `main` gets fixes. This is a sample app, so review it against your own needs before running it in production.
 

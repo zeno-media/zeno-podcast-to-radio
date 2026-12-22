@@ -1,12 +1,12 @@
-# Zeno Retro Radio
+# Zeno Podcast to Radio
 
-[![CI](https://github.com/zeno-media/zeno-retro-radio/actions/workflows/ci.yml/badge.svg)](https://github.com/zeno-media/zeno-retro-radio/actions/workflows/ci.yml)
+[![CI](https://github.com/zeno-media/zeno-podcast-to-radio/actions/workflows/ci.yml/badge.svg)](https://github.com/zeno-media/zeno-podcast-to-radio/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Built with Zeno MCP](https://img.shields.io/badge/built%20with-Zeno%20MCP-1d4ed8.svg)](https://podcast-mcp.zenomedia.com/)
 
 Turn a podcast into a 24/7 radio station that plays its episodes on shuffle.
 
-![Zeno Retro Radio home page](docs/images/home.png)
+![Zeno Podcast to Radio home page](docs/images/home.png)
 
 - **Sources:** one of your shows on [Zeno Retro Podcasts](https://github.com/zeno-media/zeno-retro-podcasts), or any podcast RSS feed.
 - **How it plays:** each station is a Zeno radio station whose AutoDJ holds the episodes, shuffle on.
@@ -60,8 +60,8 @@ You need Node.js 22, a [Supabase](https://supabase.com) project and a [Zeno API 
 **3. Start the app.**
 
 ```bash
-git clone https://github.com/zeno-media/zeno-retro-radio.git
-cd zeno-retro-radio
+git clone https://github.com/zeno-media/zeno-podcast-to-radio.git
+cd zeno-podcast-to-radio
 cp .env.example .env.local   # same values as the podcast app's .env.local, site URL :3001
 npm install
 npm run dev                  # http://localhost:3001

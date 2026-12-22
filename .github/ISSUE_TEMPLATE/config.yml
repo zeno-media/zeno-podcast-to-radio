@@ -4,5 +4,5 @@ contact_links:
     url: https://podcast-mcp.zenomedia.com/developers/
     about: How the Zeno MCP and API work
   - name: Report a security problem
-    url: https://github.com/zeno-media/zeno-retro-radio/security/advisories/new
+    url: https://github.com/zeno-media/zeno-podcast-to-radio/security/advisories/new
     about: Please report these privately
