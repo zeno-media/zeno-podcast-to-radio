@@ -1,6 +1,12 @@
 # Zeno Retro Radio
 
+[![CI](https://github.com/zeno-media/zeno-retro-radio/actions/workflows/ci.yml/badge.svg)](https://github.com/zeno-media/zeno-retro-radio/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Built with Zeno MCP](https://img.shields.io/badge/built%20with-Zeno%20MCP-1d4ed8.svg)](https://podcast-mcp.zenomedia.com/)
+
 Turn a podcast into a 24/7 radio station that plays its episodes on shuffle.
+
+![Zeno Retro Radio home page](docs/images/home.png)
 
 - **Sources:** one of your shows on [Zeno Retro Podcasts](https://github.com/zeno-media/zeno-retro-podcasts), or any podcast RSS feed.
 - **How it plays:** each station is a Zeno radio station whose AutoDJ holds the episodes, shuffle on.
@@ -9,17 +15,39 @@ Turn a podcast into a 24/7 radio station that plays its episodes on shuffle.
   refreshes RSS stations every 30 minutes, and removes unpublished episodes. Migrations and the worker live
   in that repo's [`supabase`](https://github.com/zeno-media/zeno-retro-podcasts/tree/main/supabase) folder.
 
-## Build with the Zeno MCP
+![A station page built from demo data](docs/images/station.png)
 
-This app was built with the [Zeno MCP](https://podcast-mcp.zenomedia.com/), which lets an AI assistant create and manage radio stations and podcasts. While running, the app calls the Zeno REST API with a server-side key.
+## Do it with the Zeno MCP
 
-To connect the MCP in Claude Code, then sign in with `/mcp`:
+This app was built with the [Zeno MCP](https://podcast-mcp.zenomedia.com/), which lets an AI assistant run real radio stations for you. You can do the main steps of this app just by asking, with no code:
+
+| Ask your assistant | Zeno MCP tools it can use |
+| --- | --- |
+| "Create a talk station called Late Night Static." | `createStation` |
+| "Give me a link to upload my episodes, then play them on shuffle." | `createUploadLink`, `setStationAutoDjShuffle` |
+| "What's playing right now?" | `getStationAutoDjCurrentTrack` |
+| "Give me the stream URL and a player for my website." | `getStreamEndpoint`, `getEmbedCode` |
+| "Where were my listeners this week?" | `getStationCountryStats` |
+
+### Connect it
+
+**Claude Code:** this repo includes the MCP config ([`.mcp.json`](.mcp.json)). Open the folder in Claude Code, approve the `zeno` server, then run `/mcp` to sign in. To add it to another project:
 
 ```bash
 claude mcp add --transport http zeno https://podcast-mcp.zenomedia.com/mcp
 ```
 
-For other assistants, add `https://podcast-mcp.zenomedia.com/mcp` as a remote MCP server. You can start in a free sandbox project, which has usage limits.
+**Other assistants:** add `https://podcast-mcp.zenomedia.com/mcp` as a remote MCP server and sign in when asked.
+
+You can start in a free sandbox project, which has usage limits. Deleting, publishing and buying need an extra confirmation step, so check what your assistant is about to do before you agree.
+
+### Then build on it
+
+Open this repo in your assistant and try:
+
+> Using the Zeno MCP, look at my stations, then add a page to this app that shows listeners by country.
+
+The app itself calls the Zeno REST API with a server-side key. See [`lib/stations.ts`](lib/stations.ts) for how a station is created, and [`lib/zeno-client.ts`](lib/zeno-client.ts) for the API client.
 
 ## Run it
 
@@ -60,4 +88,4 @@ the zeno-worker's queue. Real stations are never touched.
 
 ## License
 
-[MIT](LICENSE). Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
+[MIT](LICENSE). Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md). Report security problems [privately](SECURITY.md).
