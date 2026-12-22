@@ -8,7 +8,7 @@ const accent = Instrument_Serif({ variable: '--font-accent', subsets: ['latin'],
 const code = Geist_Mono({ variable: '--font-code', subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  title: { default: 'Zeno Retro Radio: your podcast, on air 24/7', template: '%s · Zeno Retro Radio' },
+  title: { default: 'Zeno Podcast to Radio: your podcast, on air 24/7', template: '%s · Zeno Podcast to Radio' },
   description:
     'Turn any podcast into a 24/7 internet radio station that plays its episodes on shuffle. Free to start, live in a minute.',
 }

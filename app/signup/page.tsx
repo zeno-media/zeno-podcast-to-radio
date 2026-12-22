@@ -28,7 +28,7 @@ export default async function SignupPage({ searchParams }: PageProps<'/signup'>)
           <h1 className="headline text-sky-gradient pb-1 text-center text-5xl">Start your station.</h1>
           <p className="mt-3 text-center text-white/85">Free account. Your podcast on the air in about a minute.</p>
           <div className="mt-8 rounded-[28px] bg-surface p-6 shadow-float sm:p-7">
-            <p className="text-sm text-muted">One account for Zeno Retro Radio and Zeno Retro Podcasts.</p>
+            <p className="text-sm text-muted">One account for Zeno Podcast to Radio and Zeno Retro Podcasts.</p>
             <SignupForm next={next} />
           </div>
           <p className="mt-6 text-center text-sm text-white/85">

@@ -46,7 +46,7 @@ export function SiteFooter() {
         ))}
       </div>
       <div className="mx-auto w-full max-w-6xl px-5 pb-10 text-xs text-faint">
-        © {new Date().getFullYear()} Zeno Retro Radio. A demo built on Zeno and Supabase.
+        © {new Date().getFullYear()} Zeno Podcast to Radio. A demo built on Zeno and Supabase.
       </div>
     </footer>
   )

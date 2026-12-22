@@ -23,11 +23,11 @@ export function Logo({ href = '/', onSky = false }: { href?: string; onSky?: boo
     <Link
       href={href}
       className={clsx('flex shrink-0 items-center gap-1.5 rounded-full sm:gap-2', onSky ? 'text-white' : 'text-fg')}
-      aria-label="Zeno Retro Radio home"
+      aria-label="Zeno Podcast to Radio home"
     >
       <RadioMark className={clsx('size-7', !onSky && 'text-accent')} />
       <span className="font-display text-[1.35rem] font-bold tracking-[-0.05em] whitespace-nowrap max-sm:text-[1.05rem]">
-        Zeno<span className={onSky ? 'text-white/75' : 'text-muted'}> Retro </span>Radio
+        <span className="max-sm:hidden">Zeno </span>Podcast<span className={onSky ? 'text-white/75' : 'text-muted'}> to </span>Radio
       </span>
     </Link>
   )
