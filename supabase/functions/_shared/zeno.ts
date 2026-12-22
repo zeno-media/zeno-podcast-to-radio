@@ -1,12 +1,7 @@
-/*
- * COPY of zeno-retro-podcasts/supabase/functions/_shared/zeno.ts (the Zeno REST
- * client shared with the zeno-worker Edge Function). Change it there first,
- * then copy it here, so both apps and the worker stay in step.
- */
 /**
  * Zeno podcast REST client.
  *
- * Shared by the Next.js server (Node) and the zeno-worker Edge Function (Deno),
+ * Shared by the Next.js server (Node) and the radio-worker Edge Function (Deno),
  * so it must stay dependency-free: only fetch, FormData, Blob and URL.
  *
  * API docs: https://podcast-mcp.zenomedia.com/swagger-ui/index.html

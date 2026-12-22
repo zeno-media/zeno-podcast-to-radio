@@ -1,0 +1,27 @@
+# Supabase CLI config for this project (local dev + function deploys).
+# The local ports differ from the CLI defaults, so this can run next to another project.
+project_id = "zeno-podcast-to-radio"
+
+[api]
+port = 55321
+
+[db]
+port = 55322
+shadow_port = 55320
+
+[studio]
+port = 55323
+
+[inbucket]
+port = 55324
+
+[analytics]
+port = 55327
+
+[auth]
+site_url = "http://localhost:3001"
+additional_redirect_urls = ["http://localhost:3001/auth/callback"]
+
+[functions.radio-worker]
+# Called with a shared secret (x-worker-secret), not a user JWT.
+verify_jwt = false

@@ -8,12 +8,10 @@ Turn a podcast into a 24/7 radio station that plays its episodes on shuffle.
 
 ![Zeno Podcast to Radio home page](docs/images/home.png)
 
-- **Sources:** one of your shows on [Zeno Retro Podcasts](https://github.com/zeno-media/zeno-retro-podcasts), or any podcast RSS feed.
+- **Start from any podcast:** paste an RSS feed you have the rights to.
 - **How it plays:** each station is a Zeno radio station whose AutoDJ holds the episodes, shuffle on.
-- **Backend:** shared with Zeno Retro Podcasts. Same Supabase project (logins, `radio_stations` and
-  `radio_tracks` tables) and the same `zeno-worker` Edge Function, which uploads tracks to the AutoDJ,
-  refreshes RSS stations every 30 minutes, and removes unpublished episodes. Migrations and the worker live
-  in that repo's [`supabase`](https://github.com/zeno-media/zeno-retro-podcasts/tree/main/supabase) folder.
+- **Stays up to date:** feeds are checked every 30 minutes, and new episodes join while the playlist has room.
+- **Standalone:** its own Supabase project holds logins, stations and tracks. No other app is needed.
 
 ![A station page built from demo data](docs/images/station.png)
 
@@ -49,42 +47,83 @@ Open this repo in your assistant and try:
 
 The app itself calls the Zeno REST API with a server-side key. See [`lib/stations.ts`](lib/stations.ts) for how a station is created, and [`lib/zeno-client.ts`](lib/zeno-client.ts) for the API client.
 
+## How it fits together
+
+```
+Browser ──► Next.js route handlers ──► Zeno REST API   (creates the station; ZENO_API_KEY, server only)
+                     └──────────────► Supabase Postgres (service role, after an ownership check)
+
+Next.js / pg_cron ──► Edge Function `radio-worker`
+                        uploads each episode to the station's AutoDJ, follows it until it is on the air,
+                        and checks the RSS feeds for new episodes
+```
+
+| Path | What |
+| --- | --- |
+| `supabase/migrations/` | Tables, access rules and the every-minute job |
+| `supabase/functions/radio-worker/` | The upload and feed worker |
+| `supabase/functions/_shared/` | Zeno client and feed reader, shared by Next.js and the worker |
+| `app/`, `components/`, `lib/` | The Next.js app |
+
 ## Run it
 
-You need Node.js 22, a [Supabase](https://supabase.com) project and a [Zeno API key](https://podcast-mcp.zenomedia.com/api-key).
+You need Node.js 22, a new [Supabase](https://supabase.com) project, the [Supabase CLI](https://supabase.com/docs/guides/cli) and a [Zeno API key](https://podcast-mcp.zenomedia.com/api-key).
 
-**1. Set up the shared backend.** This app has no database of its own. Follow the [Zeno Retro Podcasts setup](https://github.com/zeno-media/zeno-retro-podcasts#setup) first: it creates the tables and deploys the worker that both apps use. You don't have to keep the podcast app running.
-
-**2. Allow this app's sign-in links.** In Supabase, under Auth → URL configuration, add `http://localhost:3001/auth/callback`, plus your site's address when you deploy.
-
-**3. Start the app.**
+**1. Get the code.**
 
 ```bash
 git clone https://github.com/zeno-media/zeno-podcast-to-radio.git
 cd zeno-podcast-to-radio
-cp .env.example .env.local   # same values as the podcast app's .env.local, site URL :3001
 npm install
-npm run dev                  # http://localhost:3001
 ```
 
-`lib/zeno-client.ts` and `lib/feed.ts` are copies of `supabase/functions/_shared/` in the podcast repo.
-Change them there first, redeploy the worker, then copy them here.
+**2. Create the database.** Use a Supabase project just for this app.
+
+```bash
+supabase login
+supabase link --project-ref <your-project-ref>
+supabase db push
+```
+
+**3. Add your settings.** Copy the example file, then fill in your Supabase URL and keys, a full-access Zeno key, and a random `WORKER_SECRET` (`openssl rand -hex 32`).
+
+```bash
+cp .env.example .env.local
+```
+
+**4. Deploy the worker** and share its settings with it.
+
+```bash
+supabase functions deploy radio-worker --no-verify-jwt
+npm run sync:secrets
+```
+
+**5. Start the app** at <http://localhost:3001>.
+
+```bash
+npm run dev
+```
+
+**To deploy it,** set the same variables on your host, with `NEXT_PUBLIC_SITE_URL` set to your site's address. A `netlify.toml` is included.
 
 > **Before going live:** sign-up creates accounts without confirming the email address, which keeps the demo
 > simple. Add email confirmation in `app/api/auth/signup/route.ts` for a real site.
 
 ## Demo data
 
+Set `SEED_PASSWORD` in `.env.local` (12+ characters), then:
+
 ```bash
-npm run seed         # 7 fake stations built from the podcast app's seed shows
+npm run seed         # 7 fake stations, owned by seed-dj@example.com
 npm run seed:clean   # remove them
 ```
 
-Run `npm run seed` in the podcast app first: each demo station uses one of its
-seed podcasts and their published episodes. Demo stations are marked `is_demo`
-and exist only in Supabase, never in Zeno. They have no stream, their
-"now playing" is simulated, and a database trigger keeps their tracks out of
-the zeno-worker's queue. Real stations are never touched.
+Demo stations exist only in Supabase, never in Zeno. They have no stream, and their "now playing" is simulated.
+Real stations are never touched.
+
+## See also
+
+[Zeno Retro Podcasts](https://github.com/zeno-media/zeno-retro-podcasts) hosts podcasts on Zeno. It is a separate app with its own Supabase project. To put one of its shows on the radio, paste the show's RSS feed here.
 
 ## License
 

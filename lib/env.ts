@@ -19,5 +19,5 @@ export const serverEnv = {
   zenoProjectId: () => process.env.ZENO_PROJECT_ID || undefined,
   workerSecret: () => required('WORKER_SECRET', process.env.WORKER_SECRET),
   workerUrl: () =>
-    process.env.ZENO_WORKER_URL || `${publicEnv.supabaseUrl().replace(/\/+$/, '')}/functions/v1/zeno-worker`,
+    process.env.ZENO_WORKER_URL || `${publicEnv.supabaseUrl().replace(/\/+$/, '')}/functions/v1/radio-worker`,
 }

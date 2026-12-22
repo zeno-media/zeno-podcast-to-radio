@@ -69,7 +69,7 @@ export function StationManager({ initialStation, initialTracks }: { initialStati
         <Cover src={station.cover_url} alt={station.title} className="size-32 shrink-0 shadow-float" />
         <div className="min-w-0 flex-1">
           <p className="font-mono text-xs text-muted">
-            {frequency(station.slug)} FM · {station.source === 'show' ? 'From your podcast' : 'From an RSS feed'}
+            {frequency(station.slug)} FM
           </p>
           <h1 className="headline mt-2 text-4xl text-fg sm:text-5xl">{station.title}</h1>
           <p className="mt-3 text-sm text-muted">
@@ -99,8 +99,7 @@ export function StationManager({ initialStation, initialTracks }: { initialStati
             <h2 className="headline text-2xl text-fg">Demo station</h2>
             <p className="mt-2 text-sm leading-relaxed text-muted">
               Fake data from <code className="font-mono text-xs">npm run seed</code>. It isn’t on Zeno, so there’s no stream:
-              the playlist and “now playing” are simulated. Publishing or unpublishing episodes of this podcast still
-              updates the playlist.
+              the playlist and “now playing” are simulated.
             </p>
           </div>
         )}
@@ -114,9 +113,7 @@ export function StationManager({ initialStation, initialTracks }: { initialStati
               <CopyButton value={station.stream_url} />
             </div>
             <p className="mt-auto pt-5 text-sm text-muted">
-              {station.source === 'show'
-                ? 'Publishing an episode on Zeno Retro Podcasts adds it here; unpublishing takes it off.'
-                : 'The feed is checked every 30 minutes; new episodes join the rotation.'}
+              The feed is checked every 30 minutes; new episodes join the rotation while the playlist has room.
             </p>
           </div>
         )}

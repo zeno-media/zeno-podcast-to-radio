@@ -6,7 +6,6 @@ const TRACK_STYLE: Record<TrackStatus, { label: string; className: string }> = {
   uploading: { label: 'Sending to Zeno', className: 'bg-accent-soft text-accent' },
   processing: { label: 'Processing', className: 'bg-accent-soft text-accent' },
   on_air: { label: 'On air', className: 'bg-success-soft text-success' },
-  removing: { label: 'Coming off air', className: 'bg-warning-soft text-warning' },
   failed: { label: 'Failed', className: 'bg-danger-soft text-danger' },
 }
 

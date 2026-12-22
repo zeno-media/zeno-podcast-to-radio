@@ -20,7 +20,6 @@ export default async function LoginPage({ searchParams }: PageProps<'/login'>) {
           <h1 className="headline text-sky-gradient pb-1 text-center text-5xl">Welcome back.</h1>
           <p className="mt-3 text-center text-white/85">Sign in to start or manage your station.</p>
           <div className="mt-8 rounded-[28px] bg-surface p-6 shadow-float sm:p-7">
-            <p className="text-sm text-muted">Same account as Zeno Retro Podcasts.</p>
             <LoginForm next={next} />
           </div>
           <p className="mt-6 text-center text-sm text-white/85">

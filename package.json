@@ -17,6 +17,7 @@
     "lint": "eslint",
     "test": "vitest run",
     "typecheck": "next typegen && tsc --noEmit",
+    "sync:secrets": "node --env-file=.env.local scripts/sync-worker-secrets.mjs",
     "seed": "node --env-file=.env.local scripts/seed-demo-stations.mjs",
     "seed:clean": "node --env-file=.env.local scripts/seed-demo-stations.mjs --clean"
   },

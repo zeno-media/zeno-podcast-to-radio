@@ -13,59 +13,28 @@ const PREFERRED_COUNTRY = 'United States of America'
 const LOGO_MAX_BYTES = 5 * 1024 * 1024
 const LOGO_TYPES = ['image/jpeg', 'image/png', 'image/webp']
 
-export type StationSource = { source: 'show'; showId: string } | { source: 'rss'; rssUrl: string }
-
 interface Candidate {
   guid: string
   title: string
   audioUrl: string
-  episodeId?: string
 }
 
 interface Plan {
   title: string
   description: string
   coverUrl: string | null
-  showId: string | null
-  rssUrl: string | null
+  rssUrl: string
   candidates: Candidate[]
 }
 
-/** Works out what the station will play, from the user's show or a feed. */
-async function planStation(db: SupabaseClient, userId: string, src: StationSource): Promise<Plan> {
-  if (src.source === 'show') {
-    const { data: show } = await db
-      .from('shows')
-      .select('id, owner_id, title, description, cover_url')
-      .eq('id', src.showId)
-      .maybeSingle<{ id: string; owner_id: string; title: string; description: string; cover_url: string | null }>()
-    if (!show || show.owner_id !== userId) throw new HttpError(404, 'Podcast not found')
-    const { data: existing } = await db.from('radio_stations').select('id').eq('show_id', show.id).maybeSingle()
-    if (existing) throw new HttpError(409, 'This podcast already has a radio station')
-    const { data: episodes } = await db
-      .from('episodes')
-      .select('id, title, audio_url')
-      .eq('show_id', show.id)
-      .eq('status', 'published')
-      .not('audio_url', 'is', null)
-      .order('published_at', { ascending: false })
-    return {
-      title: show.title,
-      description: show.description,
-      coverUrl: show.cover_url,
-      showId: show.id,
-      rssUrl: null,
-      candidates: (episodes ?? []).map((e) => ({ guid: e.id, title: e.title, audioUrl: e.audio_url!, episodeId: e.id })),
-    }
-  }
-
-  const url = assertPublicHttpsUrl(src.rssUrl).toString()
+/** Reads the feed and works out what the station will play. */
+async function planStation(rssUrl: string): Promise<Plan> {
+  const url = assertPublicHttpsUrl(rssUrl).toString()
   const feed = await fetchFeed(url)
   return {
     title: feed.title,
     description: feed.description,
     coverUrl: feed.coverUrl ?? null,
-    showId: null,
     rssUrl: url,
     candidates: feed.items.map((i) => ({ guid: i.guid, title: i.title, audioUrl: i.audioUrl })),
   }
@@ -123,18 +92,13 @@ async function createUniquelyNamedStation(
 
 /**
  * Creates the Zeno station (AutoDJ on shuffle), saves it, and queues its
- * first tracks for the zeno-worker to upload.
+ * first tracks for the radio-worker to upload.
  */
-export async function createStation(userId: string, src: StationSource): Promise<Station> {
+export async function createStation(userId: string, rssUrl: string): Promise<Station> {
   const db = createAdminClient()
-  const plan = await planStation(db, userId, src)
+  const plan = await planStation(rssUrl)
   if (!plan.candidates.length) {
-    throw new HttpError(
-      400,
-      src.source === 'show'
-        ? 'This podcast has no published episodes with audio yet'
-        : 'That feed has no episodes with audio',
-    )
+    throw new HttpError(400, 'That feed has no episodes with audio')
   }
 
   const z = zeno()
@@ -162,8 +126,6 @@ export async function createStation(userId: string, src: StationSource): Promise
       .from('radio_stations')
       .insert({
         owner_id: userId,
-        source: src.source,
-        show_id: plan.showId,
         rss_url: plan.rssUrl,
         title: plan.title,
         description: plan.description,
@@ -173,7 +135,7 @@ export async function createStation(userId: string, src: StationSource): Promise
         stream_url: endpoint.streamUrl ?? null,
         page_url: endpoint.pageUrl ?? null,
         max_tracks: maxTracks,
-        feed_synced_at: plan.rssUrl ? new Date().toISOString() : null,
+        feed_synced_at: new Date().toISOString(),
       })
       .select()
       .single<Station>()
@@ -185,7 +147,6 @@ export async function createStation(userId: string, src: StationSource): Promise
     const { error: trackErr } = await db.from('radio_tracks').insert(
       picks.map((c) => ({
         station_id: station.id,
-        episode_id: c.episodeId ?? null,
         source_guid: c.guid,
         title: c.title,
         audio_url: c.audioUrl,

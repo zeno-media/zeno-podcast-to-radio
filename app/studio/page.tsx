@@ -5,30 +5,18 @@ import { NewStation } from '@/components/new-station'
 import { Cover, PageTitle } from '@/components/ui'
 import { frequency } from '@/lib/format'
 import { createClient } from '@/lib/supabase/server'
-import type { ShowOption, Station } from '@/lib/types'
+import type { Station } from '@/lib/types'
 
 export const metadata: Metadata = { title: 'Studio' }
 
 export default async function StudioPage() {
-  // Signed-in reads under RLS: only this user's stations and shows come back.
+  // A signed-in read under RLS: only this user's stations come back.
   const supabase = await createClient()
-  const [{ data: stations }, { data: shows }] = await Promise.all([
-    supabase.from('radio_stations').select('*').order('created_at', { ascending: false }).returns<Station[]>(),
-    supabase
-      .from('shows')
-      .select('id, title, cover_url, episodes(count)')
-      .eq('episodes.status', 'published')
-      .order('created_at', { ascending: false })
-      .returns<{ id: string; title: string; cover_url: string | null; episodes: { count: number }[] }[]>(),
-  ])
-  const byShow = new Map((stations ?? []).filter((s) => s.show_id).map((s) => [s.show_id!, s.id]))
-  const options: ShowOption[] = (shows ?? []).map((s) => ({
-    id: s.id,
-    title: s.title,
-    cover_url: s.cover_url,
-    published: s.episodes?.[0]?.count ?? 0,
-    station_id: byShow.get(s.id) ?? null,
-  }))
+  const { data: stations } = await supabase
+    .from('radio_stations')
+    .select('*')
+    .order('created_at', { ascending: false })
+    .returns<Station[]>()
 
   return (
     <div className="space-y-14">
@@ -45,7 +33,7 @@ export default async function StudioPage() {
                 <Cover src={s.cover_url} alt={s.title} className="size-20 shrink-0" />
                 <div className="min-w-0 flex-1">
                   <p className="font-mono text-xs text-muted">
-                    {frequency(s.slug)} FM · {s.source === 'show' ? 'Your podcast' : 'RSS feed'}
+                    {frequency(s.slug)} FM
                   </p>
                   <p className="headline mt-1 line-clamp-2 text-lg text-fg">{s.title}</p>
                 </div>
@@ -61,10 +49,10 @@ export default async function StudioPage() {
       <section>
         <h2 className="headline text-3xl text-fg">New station</h2>
         <p className="mt-2 mb-6 max-w-2xl text-muted">
-          Choose one of your podcasts, or paste any podcast’s RSS feed. Its episodes go into a Zeno AutoDJ that plays them
+          Paste the RSS feed of a podcast you have the rights to. Its episodes go into a Zeno AutoDJ that plays them
           on shuffle, 24/7. New episodes join the rotation by themselves.
         </p>
-        <NewStation shows={options} />
+        <NewStation />
       </section>
     </div>
   )

@@ -1,8 +1,8 @@
 import 'server-only'
-import { createZenoClient, type ZenoClient } from '@/lib/zeno-client'
+import { createZenoClient, type ZenoClient } from '@/supabase/functions/_shared/zeno'
 import { serverEnv } from '@/lib/env'
 
-export * from '@/lib/zeno-client'
+export * from '@/supabase/functions/_shared/zeno'
 
 let client: ZenoClient | undefined
 

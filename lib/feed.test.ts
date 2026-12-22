@@ -58,7 +58,7 @@ describe('assertPublicHttpsUrl', () => {
 })
 
 describe('format', () => {
-  it('slugifies like the podcast app', () => {
+  it('slugifies titles', () => {
     expect(slugify('  Café  Society: The Show! ')).toBe('cafe-society-the-show')
     expect(slugify('!!!')).toBe('station')
   })

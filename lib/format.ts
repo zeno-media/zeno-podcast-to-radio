@@ -1,4 +1,4 @@
-/** URL-safe slug, same rule as the podcast app's shows. */
+/** URL-safe slug. */
 export function slugify(s: string): string {
   return (
     s

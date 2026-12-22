@@ -15,10 +15,10 @@ import type { PublicStation } from '@/lib/types'
 export const dynamic = 'force-dynamic'
 
 const STEPS = [
-  'Sign in and pick one of your shows on Zeno Retro Podcasts, or paste the RSS feed of any podcast you have the rights to.',
+  'Sign in and paste the RSS feed of any podcast you have the rights to.',
   'We create a Zeno radio station for it and send every episode to its AutoDJ, newest first.',
   'The AutoDJ plays them on shuffle, around the clock. You get a public station page and a stream URL.',
-  'Publish a new episode and it joins the rotation by itself. Unpublish one and it comes off the air.',
+  'Publish a new episode and it joins the rotation by itself.',
 ]
 
 const FEATURES = [
@@ -40,7 +40,7 @@ const FEATURES = [
   {
     icon: Rss,
     title: 'Any podcast, any host',
-    text: 'Start from your show here, or from any public RSS feed. No re-uploading, no editing.',
+    text: 'Start from any public RSS feed. No re-uploading, no editing.',
   },
 ]
 
@@ -51,7 +51,7 @@ const FAQ = [
   },
   {
     q: 'Which podcasts can I use?',
-    a: 'Any of your shows on Zeno Retro Podcasts, or any public podcast RSS feed served over https. Only put podcasts on the air that you have the right to rebroadcast.',
+    a: 'Any public podcast RSS feed served over https. Only put podcasts on the air that you have the right to rebroadcast.',
   },
   {
     q: 'How does the shuffle work?',
@@ -59,7 +59,7 @@ const FAQ = [
   },
   {
     q: 'What happens when I publish a new episode?',
-    a: 'For a show on Zeno Retro Podcasts it joins the station within a minute or two, and unpublishing takes it off. For an RSS feed, new episodes are picked up every 30 minutes.',
+    a: 'Feeds are checked every 30 minutes. New episodes join the rotation by themselves while the playlist has room.',
   },
   {
     q: 'Where can people listen?',
