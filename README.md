@@ -2,11 +2,15 @@
 
 [![CI](https://github.com/zeno-media/zeno-podcast-to-radio/actions/workflows/ci.yml/badge.svg)](https://github.com/zeno-media/zeno-podcast-to-radio/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Built with Zeno MCP](https://img.shields.io/badge/built%20with-Zeno%20MCP-1d4ed8.svg)](https://podcast-mcp.zenomedia.com/)
+[![Built with Zeno MCP](https://img.shields.io/badge/built%20with-Zeno%20MCP-1d4ed8.svg)](https://podcast-mcp.zenomedia.com/developers/?utm_source=github&utm_medium=readme&utm_campaign=zeno-podcast-to-radio)
 
-Turn a podcast into a 24/7 radio station that plays its episodes on shuffle.
+**Turn any podcast into a 24/7 radio station.** Paste an RSS feed, and its episodes play on shuffle around the clock.
 
-![Zeno Podcast to Radio home page](docs/images/home.png)
+**[Try it live](https://zeno-retro-radio.netlify.app)** · [Run it yourself](#run-it) · [Build your own on Zeno](https://podcast-mcp.zenomedia.com/developers/quickstart/?utm_source=github&utm_medium=readme&utm_campaign=zeno-podcast-to-radio)
+
+[![Zeno Podcast to Radio home page](docs/images/home.png)](https://zeno-retro-radio.netlify.app)
+
+Zeno handles the streaming, the AutoDJ and the listener stats. This app adds the experience on top: accounts, station pages and feeds that keep themselves up to date.
 
 - **Start from any podcast:** paste an RSS feed you have the rights to.
 - **How it plays:** each station is a Zeno radio station whose AutoDJ holds the episodes, shuffle on.
@@ -17,7 +21,7 @@ Turn a podcast into a 24/7 radio station that plays its episodes on shuffle.
 
 ## Do it with the Zeno MCP
 
-This app was built with the [Zeno MCP](https://podcast-mcp.zenomedia.com/), which lets an AI assistant run real radio stations for you. You can do the main steps of this app just by asking, with no code:
+This app was built with the [Zeno MCP](https://podcast-mcp.zenomedia.com/developers/?utm_source=github&utm_medium=readme&utm_campaign=zeno-podcast-to-radio), which lets an AI assistant run real radio stations for you. You can do the main steps of this app just by asking, with no code:
 
 | Ask your assistant | Zeno MCP tools it can use |
 | --- | --- |
@@ -47,27 +51,9 @@ Open this repo in your assistant and try:
 
 The app itself calls the Zeno REST API with a server-side key. See [`lib/stations.ts`](lib/stations.ts) for how a station is created, and [`lib/zeno-client.ts`](lib/zeno-client.ts) for the API client.
 
-## How it fits together
-
-```
-Browser ──► Next.js route handlers ──► Zeno REST API   (creates the station; ZENO_API_KEY, server only)
-                     └──────────────► Supabase Postgres (service role, after an ownership check)
-
-Next.js / pg_cron ──► Edge Function `radio-worker`
-                        uploads each episode to the station's AutoDJ, follows it until it is on the air,
-                        and checks the RSS feeds for new episodes
-```
-
-| Path | What |
-| --- | --- |
-| `supabase/migrations/` | Tables, access rules and the every-minute job |
-| `supabase/functions/radio-worker/` | The upload and feed worker |
-| `supabase/functions/_shared/` | Zeno client and feed reader, shared by Next.js and the worker |
-| `app/`, `components/`, `lib/` | The Next.js app |
-
 ## Run it
 
-You need Node.js 22, a new [Supabase](https://supabase.com) project, the [Supabase CLI](https://supabase.com/docs/guides/cli) and a [Zeno API key](https://podcast-mcp.zenomedia.com/api-key).
+You need Node.js 22, a new [Supabase](https://supabase.com) project, the [Supabase CLI](https://supabase.com/docs/guides/cli) and a [Zeno API key](https://podcast-mcp.zenomedia.com/api-key?utm_source=github&utm_medium=readme&utm_campaign=zeno-podcast-to-radio).
 
 **1. Get the code.**
 
@@ -108,6 +94,24 @@ npm run dev
 
 > **Before going live:** sign-up creates accounts without confirming the email address, which keeps the demo
 > simple. Add email confirmation in `app/api/auth/signup/route.ts` for a real site.
+
+## How it fits together
+
+```
+Browser ──► Next.js route handlers ──► Zeno REST API   (creates the station; ZENO_API_KEY, server only)
+                     └──────────────► Supabase Postgres (service role, after an ownership check)
+
+Next.js / pg_cron ──► Edge Function `radio-worker`
+                        uploads each episode to the station's AutoDJ, follows it until it is on the air,
+                        and checks the RSS feeds for new episodes
+```
+
+| Path | What |
+| --- | --- |
+| `supabase/migrations/` | Tables, access rules and the every-minute job |
+| `supabase/functions/radio-worker/` | The upload and feed worker |
+| `supabase/functions/_shared/` | Zeno client and feed reader, shared by Next.js and the worker |
+| `app/`, `components/`, `lib/` | The Next.js app |
 
 ## Demo data
 
